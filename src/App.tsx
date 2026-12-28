@@ -1,4 +1,5 @@
 import { ResultChecker } from "./components/ResultChecker";
+import { TestPlanner } from "./components/TestPlanner";
 
 export function App() {
   return (
@@ -9,6 +10,7 @@ export function App() {
       </p>
       <div className="columns">
         <ResultChecker />
+        <TestPlanner />
       </div>
     </main>
   );
