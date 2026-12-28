@@ -1,15 +1,17 @@
 import { useState } from "react";
 import { checkGroup, compare, type Group } from "../lib/stats";
 import { describe, percent, points } from "../lib/verdict";
+import { fromHash, toHash } from "../lib/share";
 import { NumberField, toNumber } from "./NumberField";
+import { RangeChart } from "./RangeChart";
+import { ShareButton } from "./ShareButton";
 
 export type ResultInput = { visitorsA: string; conversionsA: string; visitorsB: string; conversionsB: string };
 
 const SAMPLE: ResultInput = { visitorsA: "5,000", conversionsA: "200", visitorsB: "5,000", conversionsB: "250" };
-const EMPTY: ResultInput = { visitorsA: "", conversionsA: "", visitorsB: "", conversionsB: "" };
 
-export function ResultChecker({ initial = EMPTY }: { initial?: ResultInput }) {
-  const [input, setInput] = useState(initial);
+export function ResultChecker() {
+  const [input, setInput] = useState(() => fromHash(window.location.hash));
   const field = (name: keyof ResultInput, label: string) => (
     <NumberField label={label} value={input[name]} onChange={(value) => setInput({ ...input, [name]: value })} />
   );
@@ -47,7 +49,12 @@ export function ResultChecker({ initial = EMPTY }: { initial?: ResultInput }) {
               Version {version}: {problem}
             </p>
           ))}
-        {complete && problems.length === 0 && <Result a={a} b={b} />}
+        {complete && problems.length === 0 && (
+          <>
+            <Result a={a} b={b} />
+            <ShareButton hash={toHash(input)} />
+          </>
+        )}
       </div>
     </section>
   );
@@ -66,6 +73,7 @@ function Result({ a, b }: { a: Group; b: Group }) {
       </p>
       {result.enoughData && (
         <>
+          <RangeChart low={result.low} value={result.difference} high={result.high} />
           <p>
             The data fits a true difference between {points(result.low)} and {points(result.high)} points. Is even the
             low end worth acting on?

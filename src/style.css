@@ -60,3 +60,9 @@ legend { padding: 0; margin-bottom: 0.6rem; font-weight: 700; color: var(--accen
 .versions { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
 .result { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 .result h3 { font-size: 1.4rem; margin: 0 0 0.4rem; }
+
+.range { display: block; width: 100%; max-width: 28rem; margin: 1.25rem 0; }
+.range .zero { stroke: var(--muted); stroke-dasharray: 4 4; }
+.range .bar { stroke: var(--accent); stroke-width: 6; stroke-linecap: round; opacity: 0.45; }
+.range .dot { fill: var(--accent); }
+.range text { fill: var(--muted); font-size: 13px; }
